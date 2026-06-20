@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Mulish:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:128px;-webkit-text-size-adjust:100%}
+  body{background:#e7d9ba;font-family:'Mulish',-apple-system,sans-serif;color:#39322a;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  ::selection{background:#bb5a3c;color:#fbf4e3}
+  .nav-hide::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+
+<sc-if value="{{ paperGrain }}" hint-placeholder-val="{{ true }}">
+<div style="position:fixed;inset:0;pointer-events:none;z-index:60;opacity:0.55;background-image:radial-gradient(rgba(120,95,55,0.07) 0.9px,transparent 1px);background-size:4px 4px;mix-blend-mode:multiply"></div>
+</sc-if>
+
+<div style="max-width:620px;margin:0 auto;background:#f6edd6;min-height:100vh;box-shadow:0 0 70px rgba(80,58,28,0.20);position:relative;overflow:hidden">
+
+  <!-- ===================== STICKY HEADER ===================== -->
+  <header style="position:sticky;top:0;z-index:40;background:rgba(246,237,214,0.94);backdrop-filter:blur(8px);border-bottom:1px solid #e2d2ab">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px 10px">
+      <div style="display:flex;flex-direction:column;gap:1px">
+        <span style="font-family:'Caveat',cursive;font-size:15px;color:#bb5a3c;line-height:1">a family summer</span>
+        <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:19px;letter-spacing:0.2px;color:#39322a;line-height:1.05">Under the Tuscan Heat</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex:none;border:1px solid #cdbb91;border-radius:999px;padding:5px 10px;background:#fbf4e3">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#6c7342" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+        <span style="font-size:9.5px;font-weight:700;letter-spacing:1.4px;color:#6c7342;text-transform:uppercase">Family only</span>
+      </div>
+    </div>
+    <div class="nav-hide" style="display:flex;gap:7px;overflow-x:auto;padding:0 18px 12px;scrollbar-width:none">
+      <a href="#route" style="flex:none;font-size:12px;font-weight:700;letter-spacing:0.4px;text-decoration:none;color:#6c5a3a;background:#efe3c4;border:1px solid #ddca9f;border-radius:999px;padding:6px 13px">Route</a>
+      <a href="#family" style="flex:none;font-size:12px;font-weight:700;letter-spacing:0.4px;text-decoration:none;color:#6c5a3a;background:#efe3c4;border:1px solid #ddca9f;border-radius:999px;padding:6px 13px">Family</a>
+      <a href="#arrivals" style="flex:none;font-size:12px;font-weight:700;letter-spacing:0.4px;text-decoration:none;color:#6c5a3a;background:#efe3c4;border:1px solid #ddca9f;border-radius:999px;padding:6px 13px">Arrivals</a>
+      <a href="#rome" style="flex:none;font-size:12px;font-weight:700;letter-spacing:0.4px;text-decoration:none;color:#6c5a3a;background:#efe3c4;border:1px solid #ddca9f;border-radius:999px;padding:6px 13px">Rome</a>
+      <a href="#cortona" style="flex:none;font-size:12px;font-weight:700;letter-spacing:0.4px;text-decoration:none;color:#6c5a3a;background:#efe3c4;border:1px solid #ddca9f;border-radius:999px;padding:6px 13px">Cortona</a>
+      <a href="#road" style="flex:none;font-size:12px;font-weight:700;letter-spacing:0.4px;text-decoration:none;color:#6c5a3a;background:#efe3c4;border:1px solid #ddca9f;border-radius:999px;padding:6px 13px">Road trip</a>
+      <a href="#food" style="flex:none;font-size:12px;font-weight:700;letter-spacing:0.4px;text-decoration:none;color:#6c5a3a;background:#efe3c4;border:1px solid #ddca9f;border-radius:999px;padding:6px 13px">Food</a>
+      <a href="#souvenirs" style="flex:none;font-size:12px;font-weight:700;letter-spacing:0.4px;text-decoration:none;color:#6c5a3a;background:#efe3c4;border:1px solid #ddca9f;border-radius:999px;padding:6px 13px">Souvenirs</a>
+      <a href="#notes" style="flex:none;font-size:12px;font-weight:700;letter-spacing:0.4px;text-decoration:none;color:#6c5a3a;background:#efe3c4;border:1px solid #ddca9f;border-radius:999px;padding:6px 13px">Notes</a>
+      <a href="#input" style="flex:none;font-size:12px;font-weight:700;letter-spacing:0.4px;text-decoration:none;color:#fbf4e3;background:#bb5a3c;border:1px solid #a04a2e;border-radius:999px;padding:6px 13px">Your turn</a>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section style="position:relative;padding:30px 18px 38px">
+    <div style="position:relative;border-radius:6px;overflow:hidden;background:#f3e7c9;border:1px solid #e0cda0;box-shadow:0 14px 34px rgba(96,66,28,0.18)">
+      <svg viewBox="0 0 600 360" width="100%" style="display:block" preserveAspectRatio="xMidYMid slice">
+        <rect width="600" height="360" fill="#f0e2bf"></rect>
+        <circle cx="300" cy="120" r="46" fill="#e7b84e" opacity="0.9"></circle>
+        <g stroke="#e7b84e" stroke-width="3" stroke-linecap="round" opacity="0.8">
+          <line x1="300" y1="40" x2="300" y2="58"></line>
+          <line x1="370" y1="50" x2="360" y2="66"></line>
+          <line x1="230" y1="50" x2="240" y2="66"></line>
+          <line x1="388" y1="120" x2="370" y2="120"></line>
+          <line x1="212" y1="120" x2="230" y2="120"></line>
+        </g>
+        <path d="M0 300 Q150 250 300 290 T600 280 V360 H0 Z" fill="#cdb86f" opacity="0.55"></path>
+        <path d="M0 330 Q160 290 340 322 T600 318 V360 H0 Z" fill="#a98f4a" opacity="0.5"></path>
+        <g fill="#6c7342" opacity="0.7">
+          <ellipse cx="120" cy="300" rx="11" ry="34"></ellipse>
+          <ellipse cx="150" cy="306" rx="9" ry="26"></ellipse>
+          <ellipse cx="470" cy="304" rx="12" ry="36"></ellipse>
+          <ellipse cx="500" cy="310" rx="8" ry="24"></ellipse>
+        </g>
+      </svg>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 22px 24px">
+        <span style="font-family:'Caveat',cursive;font-size:21px;color:#9d4628;line-height:1">Italia · estate 2026</span>
+        <h1 style="font-family:'Playfair Display',serif;font-weight:700;font-size:42px;line-height:0.98;color:#39322a;margin-top:2px;text-wrap:balance">Under the<br>Tuscan Heat</h1>
+        <div style="display:inline-flex;align-self:flex-start;margin-top:14px;align-items:center;gap:8px;background:#bb5a3c;color:#fbf4e3;border-radius:4px;padding:8px 14px;box-shadow:0 4px 12px rgba(157,70,40,0.3)">
+          <span style="font-size:13px;font-weight:700;letter-spacing:0.6px">22 July – 2 August 2026</span>
+        </div>
+      </div>
+      <!-- stamp -->
+      <div style="position:absolute;top:16px;right:16px;transform:rotate(7deg);background:#fbf4e3;border:2px solid #bb5a3c;border-radius:3px;padding:8px 9px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.12)">
+        <div style="border:1px dashed #bb5a3c;border-radius:2px;padding:5px 7px">
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:16px;color:#9d4628;line-height:1">ROMA</div>
+          <div style="font-size:7px;font-weight:700;letter-spacing:1.5px;color:#6c7342;margin-top:2px">→ CORTONA</div>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:18px;font-size:16.5px;line-height:1.65;color:#5b5141;text-wrap:pretty">Our private hub for twelve days together in Italy — five family teams converging on Rome, then north to a shared villa in Cortona with day trips across Tuscany and Umbria. Everything you need to follow along is here.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+      <span style="font-size:11px;font-weight:700;letter-spacing:0.5px;color:#6c7342;background:#eef0dd;border:1px solid #cdd3a8;border-radius:999px;padding:5px 11px">5 family teams</span>
+      <span style="font-size:11px;font-weight:700;letter-spacing:0.5px;color:#9d4628;background:#f6e0d4;border:1px solid #e3bca7;border-radius:999px;padding:5px 11px">1 villa base</span>
+      <span style="font-size:11px;font-weight:700;letter-spacing:0.5px;color:#8a6b1f;background:#f4e9c8;border:1px solid #e0cd96;border-radius:999px;padding:5px 11px">6 day trips</span>
+    </div>
+    <div style="margin-top:18px;display:flex;gap:11px;align-items:flex-start;background:#fbf4e3;border:1px dashed #c8a86f;border-radius:6px;padding:13px 15px">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#bb5a3c" stroke-width="2" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="11" x2="12" y2="16"></line><circle cx="12" cy="8" r="0.7" fill="#bb5a3c"></circle></svg>
+      <p style="font-size:13.5px;line-height:1.55;color:#6c5a32">Everything here is just a suggestion — we can discuss and change plans as the mood, energy or weather takes us, and even split up to do different things on any given day.</p>
+    </div>
+  </section>
+
+  <!-- ===================== ROUTE MAP ===================== -->
+  <section id="route" style="scroll-margin-top:128px;padding:30px 18px 36px;background:#efe3c4;border-top:1px solid #e2d2ab;border-bottom:1px solid #e2d2ab">
+    <span style="font-family:'Caveat',cursive;font-size:20px;color:#bb5a3c">the journey</span>
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:30px;line-height:1.05;color:#39322a;margin-top:1px">The Route</h2>
+    <p style="margin-top:8px;font-size:15px;line-height:1.6;color:#5b5141">Everyone meets in Rome, then we travel north together — Rome → Orvieto → Cortona — and fan out for day trips before looping back to Rome.</p>
+
+    <div style="margin-top:18px;border-radius:6px;overflow:hidden;background:#f7eccb;border:1px solid #e0cd9e;box-shadow:0 10px 26px rgba(96,66,28,0.14)">
+      <svg viewBox="0 0 440 660" width="100%" style="display:block" font-family="Mulish, sans-serif">
+        <rect width="440" height="660" fill="#f7eccb"></rect>
+        <!-- faint hills -->
+        <path d="M0 470 Q120 430 240 470 T440 460 V660 H0Z" fill="#e7d9ab" opacity="0.5"></path>
+        <path d="M0 210 Q140 170 300 215 T440 205 V330 H0Z" fill="#e9dcaf" opacity="0.4"></path>
+
+        <!-- converging flight paths into Rome -->
+        <g stroke="#a9876b" stroke-width="1.6" fill="none" stroke-dasharray="2 6" stroke-linecap="round" opacity="0.85">
+          <path d="M412 636 Q330 600 234 566"></path>
+          <path d="M214 648 Q210 610 216 574"></path>
+          <path d="M30 636 Q110 600 196 566"></path>
+          <path d="M24 540 Q110 535 192 552"></path>
+        </g>
+        <g fill="#a9876b">
+          <circle cx="412" cy="636" r="3"></circle>
+          <circle cx="214" cy="648" r="3"></circle>
+          <circle cx="30" cy="636" r="3"></circle>
+          <circle cx="24" cy="540" r="3"></circle>
+        </g>
+        <g font-family="Caveat, cursive" font-size="15" fill="#7c6a4d">
+          <text x="412" y="628" text-anchor="end">Bangalore</text>
+          <text x="214" y="662" text-anchor="middle">Manila · via Venice</text>
+          <text x="30" y="628" text-anchor="start">Las Palmas</text>
+          <text x="24" y="532" text-anchor="start">Rabat</text>
+        </g>
+
+        <!-- main road route Rome -> Orvieto -> Cortona -->
+        <path d="M215 556 Q150 500 152 432 Q156 350 252 256" fill="none" stroke="#bb5a3c" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="1 9"></path>
+        <!-- return route Cortona -> La Scarzuola -> Rome -->
+        <path d="M252 256 Q235 330 205 396 Q230 470 215 556" fill="none" stroke="#c69a3f" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="7 7" opacity="0.9"></path>
+
+        <!-- day-trip spokes from Cortona -->
+        <g stroke="#6c7342" stroke-width="1.7" stroke-dasharray="2 5" stroke-linecap="round" opacity="0.85">
+          <line x1="252" y1="256" x2="124" y2="190"></line>
+          <line x1="252" y1="256" x2="116" y2="284"></line>
+          <line x1="252" y1="256" x2="164" y2="332"></line>
+          <line x1="252" y1="256" x2="334" y2="330"></line>
+          <line x1="252" y1="256" x2="368" y2="252"></line>
+        </g>
+
+        <!-- day-trip town nodes -->
+        <g>
+          <circle cx="124" cy="190" r="5" fill="#6c7342"></circle>
+          <text x="118" y="178" text-anchor="end" font-size="13" font-weight="700" fill="#4f5530">Siena</text>
+          <circle cx="116" cy="284" r="5" fill="#6c7342"></circle>
+          <text x="108" y="288" text-anchor="end" font-size="13" font-weight="700" fill="#4f5530">Pienza</text>
+          <circle cx="164" cy="332" r="5" fill="#6c7342"></circle>
+          <text x="158" y="349" text-anchor="end" font-size="13" font-weight="700" fill="#4f5530">Montepulciano</text>
+          <circle cx="334" cy="330" r="5" fill="#6c7342"></circle>
+          <text x="342" y="334" text-anchor="start" font-size="13" font-weight="700" fill="#4f5530">Lake Trasimeno</text>
+          <circle cx="368" cy="252" r="5" fill="#6c7342"></circle>
+          <text x="376" y="256" text-anchor="start" font-size="13" font-weight="700" fill="#4f5530">Assisi</text>
+        </g>
+
+        <!-- La Scarzuola -->
+        <circle cx="205" cy="396" r="4.5" fill="#c69a3f"></circle>
+        <text x="214" y="400" text-anchor="start" font-size="12.5" font-weight="700" fill="#8a6b1f">La Scarzuola</text>
+
+        <!-- Orvieto -->
+        <circle cx="152" cy="432" r="6" fill="#bb5a3c"></circle>
+        <text x="142" y="436" text-anchor="end" font-size="14" font-weight="700" fill="#9d4628">Orvieto</text>
+
+        <!-- Cortona villa base (big) -->
+        <circle cx="252" cy="256" r="16" fill="none" stroke="#bb5a3c" stroke-width="2" stroke-dasharray="3 3"></circle>
+        <circle cx="252" cy="256" r="8" fill="#bb5a3c"></circle>
+        <path d="M252 250 l5.2 3.8 -2 6.1 -6.4 0 -2-6.1 Z" fill="#fbf4e3"></path>
+        <text x="252" y="232" text-anchor="middle" font-family="Playfair Display, serif" font-size="17" font-weight="700" fill="#9d4628">Cortona</text>
+        <text x="252" y="288" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.5" fill="#6c7342">VILLA BASE</text>
+
+        <!-- Rome (big) -->
+        <circle cx="215" cy="556" r="9" fill="#39322a"></circle>
+        <circle cx="215" cy="556" r="3.4" fill="#fbf4e3"></circle>
+        <text x="215" y="538" text-anchor="middle" font-family="Playfair Display, serif" font-size="18" font-weight="700" fill="#39322a">Rome</text>
+        <text x="215" y="588" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.5" fill="#7c6a4d">MEETING POINT</text>
+      </svg>
+    </div>
+
+    <sc-if value="{{ mapLegend }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;padding:13px 15px;background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px">
+      <span style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#5b5141"><span style="width:22px;height:0;border-top:3px dotted #bb5a3c"></span>Rome → Cortona</span>
+      <span style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#5b5141"><span style="width:22px;height:0;border-top:3px dashed #c69a3f"></span>Return via La Scarzuola</span>
+      <span style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#5b5141"><span style="width:22px;height:0;border-top:2px dotted #6c7342"></span>Day trips</span>
+      <span style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#5b5141"><span style="width:22px;height:0;border-top:2px dotted #a9876b"></span>Teams arriving</span>
+    </div>
+    </sc-if>
+  </section>
+
+  <!-- ===================== WHO'S COMING ===================== -->
+  <section id="family" style="scroll-margin-top:128px;padding:34px 18px 30px">
+    <span style="font-family:'Caveat',cursive;font-size:20px;color:#bb5a3c">all of us</span>
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:30px;line-height:1.05;color:#39322a;margin-top:1px">Who's Coming</h2>
+    <p style="margin-top:8px;font-size:15px;line-height:1.6;color:#5b5141">Five teams across three generations — grandparents, parents, young adults, a teenager, and our littlest traveller.</p>
+
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:18px">
+
+      <div style="background:#fbf4e3;border:1px solid #e3d3a9;border-left:4px solid #bb5a3c;border-radius:5px;padding:15px 16px;box-shadow:0 4px 12px rgba(96,66,28,0.07)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+          <h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:19px;color:#39322a">Team Bangalore</h3>
+          <span style="font-size:10px;font-weight:700;letter-spacing:1px;color:#9d4628;background:#f6e0d4;border-radius:999px;padding:3px 9px;flex:none">GRANDPARENTS</span>
+        </div>
+        <p style="margin-top:7px;font-size:15px;line-height:1.55;color:#5b5141">Mohan &amp; Maya — parents of Avinash, Shashi &amp; Shavi, and grandparents to the whole next generation</p>
+      </div>
+
+      <div style="background:#fbf4e3;border:1px solid #e3d3a9;border-left:4px solid #6c7342;border-radius:5px;padding:15px 16px;box-shadow:0 4px 12px rgba(96,66,28,0.07)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+          <h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:19px;color:#39322a">Team Las Palmas</h3>
+          <span style="font-size:10px;font-weight:700;letter-spacing:1px;color:#6c7342;background:#eef0dd;border-radius:999px;padding:3px 9px;flex:none">LPA</span>
+        </div>
+        <p style="margin-top:7px;font-size:15px;line-height:1.55;color:#5b5141">Shavi &amp; Fernando with their sons Diego &amp; Nanu</p>
+      </div>
+
+      <div style="background:#fbf4e3;border:1px solid #e3d3a9;border-left:4px solid #c69a3f;border-radius:5px;padding:15px 16px;box-shadow:0 4px 12px rgba(96,66,28,0.07)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+          <h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:19px;color:#39322a">Team Manila</h3>
+          <span style="font-size:10px;font-weight:700;letter-spacing:1px;color:#8a6b1f;background:#f4e9c8;border-radius:999px;padding:3px 9px;flex:none">VIA VENICE</span>
+        </div>
+        <p style="margin-top:7px;font-size:15px;line-height:1.55;color:#5b5141">Avinash, Beena &amp; daughter Anika</p>
+      </div>
+
+      <div style="background:#fbf4e3;border:1px solid #e3d3a9;border-left:4px solid #bb5a3c;border-radius:5px;padding:15px 16px;box-shadow:0 4px 12px rgba(96,66,28,0.07)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+          <h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:19px;color:#39322a">Team Rabat</h3>
+          <span style="font-size:10px;font-weight:700;letter-spacing:1px;color:#9d4628;background:#f6e0d4;border-radius:999px;padding:3px 9px;flex:none">LITTLEST</span>
+        </div>
+        <p style="margin-top:7px;font-size:15px;line-height:1.55;color:#5b5141">Shashi, Nastya &amp; daughter Valeria</p>
+      </div>
+
+      <div style="background:#fbf4e3;border:1px solid #e3d3a9;border-left:4px solid #6c7342;border-radius:5px;padding:15px 16px;box-shadow:0 4px 12px rgba(96,66,28,0.07)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+          <h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:19px;color:#39322a">Team Rome</h3>
+          <span style="font-size:10px;font-weight:700;letter-spacing:1px;color:#6c7342;background:#eef0dd;border-radius:999px;padding:3px 9px;flex:none">HOSTS</span>
+        </div>
+        <p style="margin-top:7px;font-size:15px;line-height:1.55;color:#5b5141">Ivan &amp; Tatiana Soltanovskaya — Nastya's parents — and Lola, welcoming everyone in Rome</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== ARRIVALS & DEPARTURES ===================== -->
+  <section id="arrivals" style="scroll-margin-top:128px;padding:32px 18px 32px;background:#efe3c4;border-top:1px solid #e2d2ab;border-bottom:1px solid #e2d2ab">
+    <span style="font-family:'Caveat',cursive;font-size:20px;color:#bb5a3c">coming &amp; going</span>
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:30px;line-height:1.05;color:#39322a;margin-top:1px">Arrivals &amp; Departures</h2>
+
+    <h3 style="margin-top:18px;font-size:12px;font-weight:700;letter-spacing:1.6px;color:#9d4628;text-transform:uppercase">Arrivals</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:11px">
+      <div style="background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px;padding:14px 15px">
+        <h4 style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:#39322a">Team Bangalore <span style="font-weight:400;color:#7c6a4d;font-size:13px;font-family:Mulish">Mohan, Maya</span></h4>
+        <div style="margin-top:9px;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:14px;color:#5b5141">
+          <span style="font-weight:700;color:#6c7342">Into</span><span>Rome (FCO)</span>
+          <span style="font-weight:700;color:#6c7342">When</span><span>Wed 22 July</span>
+          <span style="font-weight:700;color:#6c7342">Pick-up</span><span>Shashi drives them home</span>
+          <span style="font-weight:700;color:#6c7342">In Rome</span><span>Nastya's parents' place</span>
+        </div>
+      </div>
+      <div style="background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px;padding:14px 15px">
+        <h4 style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:#39322a">Team Manila <span style="font-weight:400;color:#7c6a4d;font-size:13px;font-family:Mulish">Avi, Beena, Anika</span></h4>
+        <div style="margin-top:9px;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:14px;color:#5b5141">
+          <span style="font-weight:700;color:#6c7342">Into</span><span>Rome Termini (train)</span>
+          <span style="font-weight:700;color:#6c7342">When</span><span style="color:#a98a55;font-style:italic">To confirm</span>
+          <span style="font-weight:700;color:#6c7342">In Rome</span><span>Hotel — TBD</span>
+        </div>
+      </div>
+      <div style="background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px;padding:14px 15px">
+        <h4 style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:#39322a">Team Las Palmas <span style="font-weight:400;color:#7c6a4d;font-size:13px;font-family:Mulish">Fernando, Shavi, Diego, Nanu</span></h4>
+        <div style="margin-top:9px;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:14px;color:#5b5141">
+          <span style="font-weight:700;color:#6c7342">Into</span><span>Rome (FCO / CIA)</span>
+          <span style="font-weight:700;color:#6c7342">When</span><span>Land Sat 25 July, 15:00 · hotel check-in</span>
+          <span style="font-weight:700;color:#6c7342">In Rome</span><span>Hotel — TBD</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:22px;font-size:12px;font-weight:700;letter-spacing:1.6px;color:#9d4628;text-transform:uppercase">Departures</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:11px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f7eccb;border:1px dashed #d6bd87;border-radius:5px;padding:12px 15px">
+        <span style="font-size:15px;font-weight:700;color:#39322a">Team Bangalore</span>
+        <span style="font-size:13px;font-style:italic;color:#a98a55">Airport &amp; time — to confirm</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f7eccb;border:1px dashed #d6bd87;border-radius:5px;padding:12px 15px">
+        <span style="font-size:15px;font-weight:700;color:#39322a">Team Manila</span>
+        <span style="font-size:13px;font-style:italic;color:#a98a55">Airport &amp; time — to confirm</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f7eccb;border:1px dashed #d6bd87;border-radius:5px;padding:12px 15px">
+        <span style="font-size:15px;font-weight:700;color:#39322a">Team Las Palmas</span>
+        <span style="font-size:13px;font-style:italic;color:#a98a55">Airport &amp; time — to confirm</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ROME CHAPTER ===================== -->
+  <section id="rome" style="scroll-margin-top:128px;padding:34px 18px 30px">
+    <span style="font-family:'Caveat',cursive;font-size:20px;color:#bb5a3c">chapter one</span>
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:30px;line-height:1.05;color:#39322a;margin-top:1px">Rome</h2>
+    <p style="margin-top:8px;font-size:15px;line-height:1.6;color:#5b5141">Four days in the city as the teams gather. Plans firm up as everyone lands — times to confirm.</p>
+
+    <div style="display:flex;flex-direction:column;gap:13px;margin-top:18px">
+
+      <div style="display:flex;gap:13px;background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px;padding:14px 15px;box-shadow:0 4px 12px rgba(96,66,28,0.06)">
+        <div style="flex:none;width:54px;text-align:center;border-right:1px dashed #ddca9f;padding-right:11px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#9d4628">WED</div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:24px;line-height:1;color:#39322a">22</div>
+          <div style="font-size:10px;color:#7c6a4d">JUL</div>
+        </div>
+        <div>
+          <h4 style="font-family:'Playfair Display',serif;font-weight:700;font-size:16px;color:#39322a">Land &amp; rest</h4>
+          <p style="margin-top:5px;font-size:14px;line-height:1.55;color:#5b5141">Team Bangalore lands at FCO; Shashi drives them home. A gentle day — if energy allows, a drive past Circo Massimo, Aventine Hill, Colosseum &amp; Foro Romano, Piazza Venezia, and a drink by Circo Massimo</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:13px;background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px;padding:14px 15px;box-shadow:0 4px 12px rgba(96,66,28,0.06)">
+        <div style="flex:none;width:54px;text-align:center;border-right:1px dashed #ddca9f;padding-right:11px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#9d4628">THU</div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:24px;line-height:1;color:#39322a">23</div>
+          <div style="font-size:10px;color:#7c6a4d">JUL</div>
+        </div>
+        <div>
+          <h4 style="font-family:'Playfair Display',serif;font-weight:700;font-size:16px;color:#39322a">Trastevere</h4>
+          <p style="margin-top:5px;font-size:14px;line-height:1.55;color:#5b5141">The main church, then lunch and dinner in the neighbourhood.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:13px;background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px;padding:14px 15px;box-shadow:0 4px 12px rgba(96,66,28,0.06)">
+        <div style="flex:none;width:54px;text-align:center;border-right:1px dashed #ddca9f;padding-right:11px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#9d4628">FRI</div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:24px;line-height:1;color:#39322a">24</div>
+          <div style="font-size:10px;color:#7c6a4d">JUL</div>
+        </div>
+        <div>
+          <h4 style="font-family:'Playfair Display',serif;font-weight:700;font-size:16px;color:#39322a">Navona &amp; Campo de' Fiori</h4>
+          <p style="margin-top:5px;font-size:14px;line-height:1.55;color:#5b5141">Team Manila arrives from Venice. Teams Manila, Bangalore, Rabat &amp; Rome explore Piazza Navona and Campo de' Fiori. <strong style="color:#9d4628">7pm dinner</strong> at Cul de Sac / Hosteria Grappolo d'Oro.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:13px;background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px;padding:14px 15px;box-shadow:0 4px 12px rgba(96,66,28,0.06)">
+        <div style="flex:none;width:54px;text-align:center;border-right:1px dashed #ddca9f;padding-right:11px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#9d4628">SAT</div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:24px;line-height:1;color:#39322a">25</div>
+          <div style="font-size:10px;color:#7c6a4d">JUL</div>
+        </div>
+        <div>
+          <h4 style="font-family:'Playfair Display',serif;font-weight:700;font-size:16px;color:#39322a">Vatican &amp; St. Peter's</h4>
+          <p style="margin-top:5px;font-size:14px;line-height:1.55;color:#5b5141">Team Manila to the Vatican in the morning. <strong style="color:#9d4628">11:30</strong> — Teams Bangalore, Rabat, Rome &amp; Manila at St. Peter's Cathedral. <strong style="color:#9d4628">12:30</strong> joint lunch, then a drink overlooking the square. Afternoon: Castel Sant'Angelo, Circo Massimo &amp; the Aventine keyhole. Team Las Palmas lands 15:00 &amp; checks in. Evening: pool &amp; joint dinner by the Appia Antica?</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== CORTONA VILLA BASE ===================== -->
+  <section id="cortona" style="scroll-margin-top:128px;padding:34px 18px 32px;background:#6c7342">
+    <span style="font-family:'Caveat',cursive;font-size:20px;color:#e7d4a4">home base</span>
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:30px;line-height:1.05;color:#fbf4e3;margin-top:1px">The Cortona Villa</h2>
+    <p style="margin-top:8px;font-size:15px;line-height:1.6;color:#e6e3c8">Three villas joined together as one family base — pool days, shared dinners, and short drives out to the hill towns.</p>
+
+    <div style="margin-top:18px;border-radius:6px;overflow:hidden;background:#fbf4e3;box-shadow:0 12px 30px rgba(0,0,0,0.22)">
+      <div style="position:relative;height:150px;background-image:repeating-linear-gradient(135deg,#e7d9b3 0 13px,#efe3c4 13px 26px);display:flex;align-items:center;justify-content:center">
+        <span style="font-family:'Courier New',monospace;font-size:11px;letter-spacing:1px;color:#9a865c;background:rgba(251,244,227,0.82);border:1px dashed #b9a371;border-radius:3px;padding:6px 12px">villa photo — to add</span>
+      </div>
+      <div style="padding:16px 16px 18px">
+        <h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:21px;color:#39322a">Villa Serena &amp; Dépendance</h3>
+        <p style="font-size:13.5px;color:#7c6a4d;margin-top:2px">Cortona, Tuscany</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:11px">
+          <span style="font-size:12px;font-weight:700;color:#fbf4e3;background:#6c7342;border-radius:999px;padding:5px 11px">Check-in · 26 Jul</span>
+          <span style="font-size:12px;font-weight:700;color:#fbf4e3;background:#bb5a3c;border-radius:999px;padding:5px 11px">Check-out · 1 Aug</span>
+          <a href="http://www.villaserenacortona.com" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:#9d4628;background:#f6e0d4;border:1px solid #e3bca7;border-radius:999px;padding:5px 11px;text-decoration:none">villaserenacortona.com →</a>
+        </div>
+
+        <h4 style="margin-top:16px;font-size:11px;font-weight:700;letter-spacing:1.4px;color:#9d4628;text-transform:uppercase">Three villas, one family</h4>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-top:10px">
+          <div style="border-left:3px solid #6c7342;background:#f4eed9;border-radius:0 4px 4px 0;padding:10px 12px">
+            <div style="font-weight:700;font-size:14.5px;color:#39322a">Villa Serena <span style="font-weight:400;color:#7c6a4d;font-size:12px">· sleeps 6</span></div>
+            <div style="font-size:13px;color:#5b5141;margin-top:2px">Team Rabat (Shashi, Nastya, Valeria) · Team Rome (Ivan, Tatiana) · Team Bangalore (Mohan, Maya)</div>
+          </div>
+          <div style="border-left:3px solid #c69a3f;background:#f4eed9;border-radius:0 4px 4px 0;padding:10px 12px">
+            <div style="font-weight:700;font-size:14.5px;color:#39322a">Dép. Serenella <span style="font-weight:400;color:#7c6a4d;font-size:12px">· 2 + 2</span></div>
+            <div style="font-size:13px;color:#5b5141;margin-top:2px">Team Manila</div>
+          </div>
+          <div style="border-left:3px solid #bb5a3c;background:#f4eed9;border-radius:0 4px 4px 0;padding:10px 12px">
+            <div style="font-weight:700;font-size:14.5px;color:#39322a">Dép. Fontanella <span style="font-weight:400;color:#7c6a4d;font-size:12px">· 2 + 2</span></div>
+            <div style="font-size:13px;color:#5b5141;margin-top:2px">Team Las Palmas</div>
+          </div>
+          <div style="font-size:12.5px;font-style:italic;color:#7c6a4d;padding:4px 2px 0">Team Manila &amp; Team Las Palmas can decide which dépendance at arrival.</div>
+        </div>
+
+        <h4 style="margin-top:16px;font-size:11px;font-weight:700;letter-spacing:1.4px;color:#9d4628;text-transform:uppercase">Aperitivo in Cortona</h4>
+        <p style="margin-top:7px;font-size:14px;line-height:1.55;color:#5b5141">Sottovoce · La Vineria di Cortona · Il Solco · Enotria</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DAY-BY-DAY ROAD TRIP ===================== -->
+  <section id="road" style="scroll-margin-top:128px;padding:34px 18px 30px">
+    <span style="font-family:'Caveat',cursive;font-size:20px;color:#bb5a3c">tuscany &amp; umbria</span>
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:30px;line-height:1.05;color:#39322a;margin-top:1px">The Road Trip</h2>
+    <p style="margin-top:8px;font-size:15px;line-height:1.6;color:#5b5141">Seven days from the villa — mornings out exploring, afternoons by the pool, dinners back in Cortona.</p>
+
+    <!-- transport matrix -->
+    <div style="margin-top:16px;background:#efe3c4;border:1px solid #ddca9f;border-radius:5px;padding:13px 15px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1.2px;color:#6c7342;text-transform:uppercase">Getting there · Day 1 cars</div>
+      <div style="margin-top:8px;display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:#5b5141">
+        <div><strong style="color:#39322a">Soltanovskaya car</strong> — Teams Rome &amp; Rabat · driver Shashi / Ivan</div>
+        <div><strong style="color:#39322a">Rental car</strong> — Team Manila · driver Avi</div>
+        <div><strong style="color:#39322a">Rental car</strong> — Team Las Palmas · driver Fernando</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px">
+
+      <!-- DAY 1 -->
+      <div style="background:#fbf4e3;border:1px solid #e3d3a9;border-radius:6px;overflow:hidden;box-shadow:0 5px 14px rgba(96,66,28,0.08)">
+        <div style="display:flex;align-items:center;gap:11px;background:#bb5a3c;padding:11px 15px">
+          <span style="flex:none;font-family:'Playfair Display',serif;font-weight:700;font-size:15px;color:#fbf4e3;background:rgba(0,0,0,0.16);border-radius:4px;padding:3px 9px">Day 1</span>
+          <div style="flex:1">
+            <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:#fbf4e3;line-height:1.1">Rome → Orvieto → Cortona</div>
+            <div style="font-size:11px;color:#f3d9cb;font-weight:600">Sun 26 Jul</div>
+          </div>
+        </div>
+        <div style="padding:13px 15px;display:flex;flex-direction:column;gap:9px">
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#6c7342">MORNING</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Breakfast in Rome, then Orvieto — Duomo, historic centre &amp; Piazza della Repubblica</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#9d4628">LUNCH</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Trattoria del Moro Aronne · Osteria Numero Uno · Ristorante Al San Francesco</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#6c7342">AFTERNOON</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Drive to Cortona, check in &amp; relax</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#8a6b1f">DINNER</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Cortona</span></div>
+        </div>
+      </div>
+
+      <!-- DAY 2 -->
+      <div style="background:#fbf4e3;border:1px solid #e3d3a9;border-radius:6px;overflow:hidden;box-shadow:0 5px 14px rgba(96,66,28,0.08)">
+        <div style="display:flex;align-items:center;gap:11px;background:#6c7342;padding:11px 15px">
+          <span style="flex:none;font-family:'Playfair Display',serif;font-weight:700;font-size:15px;color:#fbf4e3;background:rgba(0,0,0,0.16);border-radius:4px;padding:3px 9px">Day 2</span>
+          <div style="flex:1">
+            <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:#fbf4e3;line-height:1.1">Montepulciano</div>
+            <div style="font-size:11px;color:#dfe2c0;font-weight:600">Mon 27 Jul</div>
+          </div>
+        </div>
+        <div style="padding:13px 15px;display:flex;flex-direction:column;gap:9px">
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#6c7342">MORNING</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Montepulciano — visit a historic wine cellar</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#9d4628">LUNCH</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Osteria Acquacheta · La Grotta</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#6c7342">AFTERNOON</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Pool &amp; relaxation</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#8a6b1f">DINNER</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Cortona</span></div>
+        </div>
+      </div>
+
+      <!-- DAY 3 -->
+      <div style="background:#fbf4e3;border:1px solid #e3d3a9;border-radius:6px;overflow:hidden;box-shadow:0 5px 14px rgba(96,66,28,0.08)">
+        <div style="display:flex;align-items:center;gap:11px;background:#bb5a3c;padding:11px 15px">
+          <span style="flex:none;font-family:'Playfair Display',serif;font-weight:700;font-size:15px;color:#fbf4e3;background:rgba(0,0,0,0.16);border-radius:4px;padding:3px 9px">Day 3</span>
+          <div style="flex:1">
+            <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:#fbf4e3;line-height:1.1">Siena</div>
+            <div style="font-size:11px;color:#f3d9cb;font-weight:600">Tue 28 Jul</div>
+          </div>
+        </div>
+        <div style="padding:13px 15px;display:flex;flex-direction:column;gap:9px">
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#6c7342">MORNING</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Siena — Piazza del Campo</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#9d4628">LUNCH</span><span style="font-size:14px;color:#4a4234;line-height:1.5">La Taverna di San Giuseppe · Osteria Le Logge (a touch more upscale)</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#6c7342">AFTERNOON</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Pool &amp; relaxation</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#8a6b1f">DINNER</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Cortona — Rosthai Bar · Bamboo Thai Food</span></div>
+        </div>
+      </div>
+
+      <!-- DAY 4 -->
+      <div style="background:#fbf4e3;border:1px solid #e3d3a9;border-radius:6px;overflow:hidden;box-shadow:0 5px 14px rgba(96,66,28,0.08)">
+        <div style="display:flex;align-items:center;gap:11px;background:#6c7342;padding:11px 15px">
+          <span style="flex:none;font-family:'Playfair Display',serif;font-weight:700;font-size:15px;color:#fbf4e3;background:rgba(0,0,0,0.16);border-radius:4px;padding:3px 9px">Day 4</span>
+          <div style="flex:1">
+            <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:#fbf4e3;line-height:1.1">Winery + Lake Trasimeno</div>
+            <div style="font-size:11px;color:#dfe2c0;font-weight:600">Wed 29 Jul</div>
+          </div>
+        </div>
+        <div style="padding:13px 15px;display:flex;flex-direction:column;gap:9px">
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#6c7342">MORNING</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Lake Trasimeno — Castiglione del Lago (Ristorante L'Acquario · La Cantina · La Vela)</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#9d4628">LUNCH</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Vineyard — Baracchi · Baldetti</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#6c7342">AFTERNOON</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Pool &amp; relaxation</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#8a6b1f">DINNER</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Cortona</span></div>
+        </div>
+      </div>
+
+      <!-- DAY 5 -->
+      <div style="background:#fbf4e3;border:1px solid #e3d3a9;border-radius:6px;overflow:hidden;box-shadow:0 5px 14px rgba(96,66,28,0.08)">
+        <div style="display:flex;align-items:center;gap:11px;background:#bb5a3c;padding:11px 15px">
+          <span style="flex:none;font-family:'Playfair Display',serif;font-weight:700;font-size:15px;color:#fbf4e3;background:rgba(0,0,0,0.16);border-radius:4px;padding:3px 9px">Day 5</span>
+          <div style="flex:1">
+            <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:#fbf4e3;line-height:1.1">Assisi</div>
+            <div style="font-size:11px;color:#f3d9cb;font-weight:600">Thu 30 Jul</div>
+          </div>
+        </div>
+        <div style="padding:13px 15px;display:flex;flex-direction:column;gap:9px">
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#6c7342">MORNING</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Assisi — Basilica of Saint Francis &amp; the panoramic terrace over the Umbrian valley</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#9d4628">LUNCH</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Trattoria Pallotta · La Lanterna</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#6c7342">AFTERNOON</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Pool &amp; relaxation</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#8a6b1f">DINNER</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Cortona</span></div>
+        </div>
+      </div>
+
+      <!-- DAY 6 -->
+      <div style="background:#fbf4e3;border:1px solid #e3d3a9;border-radius:6px;overflow:hidden;box-shadow:0 5px 14px rgba(96,66,28,0.08)">
+        <div style="display:flex;align-items:center;gap:11px;background:#6c7342;padding:11px 15px">
+          <span style="flex:none;font-family:'Playfair Display',serif;font-weight:700;font-size:15px;color:#fbf4e3;background:rgba(0,0,0,0.16);border-radius:4px;padding:3px 9px">Day 6</span>
+          <div style="flex:1">
+            <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:#fbf4e3;line-height:1.1">Pienza</div>
+            <div style="font-size:11px;color:#dfe2c0;font-weight:600">Fri 31 Jul</div>
+          </div>
+        </div>
+        <div style="padding:13px 15px;display:flex;flex-direction:column;gap:9px">
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#6c7342">MORNING</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Pienza — pecorino tasting &amp; Val d'Orcia viewpoints</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#9d4628">LUNCH</span><span style="font-size:14px;color:#4a4234;line-height:1.5">La Bandita Townhouse Caffè · Trattoria Latte di Luna</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#6c7342">AFTERNOON</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Pool &amp; relaxation</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#8a6b1f">DINNER</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Cortona</span></div>
+        </div>
+      </div>
+
+      <!-- DAY 7 -->
+      <div style="background:#fbf4e3;border:1px solid #e3d3a9;border-radius:6px;overflow:hidden;box-shadow:0 5px 14px rgba(96,66,28,0.08)">
+        <div style="display:flex;align-items:center;gap:11px;background:#39322a;padding:11px 15px">
+          <span style="flex:none;font-family:'Playfair Display',serif;font-weight:700;font-size:15px;color:#fbf4e3;background:rgba(255,255,255,0.14);border-radius:4px;padding:3px 9px">Day 7</span>
+          <div style="flex:1">
+            <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:#fbf4e3;line-height:1.1">Return to Rome</div>
+            <div style="font-size:11px;color:#d8cdb8;font-weight:600">Sat 1 Aug · via La Scarzuola</div>
+          </div>
+        </div>
+        <div style="padding:13px 15px;display:flex;flex-direction:column;gap:9px">
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#6c7342">ROUTE</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Cortona → La Scarzuola <strong style="color:#9d4628">(book the guided visit!)</strong> → Rome</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#9d4628">LUNCH</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Rome — <span style="font-style:italic;color:#a98a55">TBD</span></span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#6c7342">AFTERNOON</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Relax &amp; last-minute shopping</span></div>
+          <div style="display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:baseline;border-top:1px dashed #e8dab3;padding-top:9px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#8a6b1f">DINNER</span><span style="font-size:14px;color:#4a4234;line-height:1.5">Final family dinner in Rome — <span style="font-style:italic;color:#a98a55">restaurant TBD</span></span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== FOOD GUIDE ===================== -->
+  <section id="food" style="scroll-margin-top:128px;padding:34px 18px 30px;background:#efe3c4;border-top:1px solid #e2d2ab;border-bottom:1px solid #e2d2ab">
+    <span style="font-family:'Caveat',cursive;font-size:20px;color:#bb5a3c">a tavola</span>
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:30px;line-height:1.05;color:#39322a;margin-top:1px">Food Guide</h2>
+    <p style="margin-top:8px;font-size:15px;line-height:1.6;color:#5b5141">What to seek out, region by region.</p>
+
+    <div style="margin-top:18px;background:#fbf4e3;border:1px solid #e3d3a9;border-radius:6px;padding:15px 16px">
+      <div style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:50%;background:#bb5a3c;flex:none"></span><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:18px;color:#39322a">Tuscany</h3></div>
+      <div style="margin-top:11px;display:flex;flex-direction:column;gap:9px">
+        <div style="display:flex;gap:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6c7342" stroke-width="3" style="flex:none;margin-top:2px"><path d="M5 13l4 4L19 7"></path></svg><span style="font-size:14.5px;line-height:1.45;color:#4a4234"><strong style="color:#39322a">Bistecca alla Fiorentina</strong> — the huge T-bone steak</span></div>
+        <div style="display:flex;gap:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6c7342" stroke-width="3" style="flex:none;margin-top:2px"><path d="M5 13l4 4L19 7"></path></svg><span style="font-size:14.5px;line-height:1.45;color:#4a4234"><strong style="color:#39322a">Pici al Ragù</strong> — thick hand-rolled pasta, meat ragù, garlic, wild boar</span></div>
+        <div style="display:flex;gap:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6c7342" stroke-width="3" style="flex:none;margin-top:2px"><path d="M5 13l4 4L19 7"></path></svg><span style="font-size:14.5px;line-height:1.45;color:#4a4234"><strong style="color:#39322a">Pappardelle al Cinghiale</strong> — wild boar pasta</span></div>
+        <div style="display:flex;gap:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6c7342" stroke-width="3" style="flex:none;margin-top:2px"><path d="M5 13l4 4L19 7"></path></svg><span style="font-size:14.5px;line-height:1.45;color:#4a4234"><strong style="color:#39322a">Pecorino di Pienza</strong> — young, aged, with honey</span></div>
+        <div style="display:flex;gap:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6c7342" stroke-width="3" style="flex:none;margin-top:2px"><path d="M5 13l4 4L19 7"></path></svg><span style="font-size:14.5px;line-height:1.45;color:#4a4234"><strong style="color:#39322a">Vino Nobile di Montepulciano</strong></span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:13px;background:#fbf4e3;border:1px solid #e3d3a9;border-radius:6px;padding:15px 16px">
+      <div style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:50%;background:#6c7342;flex:none"></span><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:18px;color:#39322a">Umbria</h3></div>
+      <div style="margin-top:11px;display:flex;flex-direction:column;gap:9px">
+        <div style="display:flex;gap:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6c7342" stroke-width="3" style="flex:none;margin-top:2px"><path d="M5 13l4 4L19 7"></path></svg><span style="font-size:14.5px;line-height:1.45;color:#4a4234"><strong style="color:#39322a">Strangozzi al Tartufo</strong> — Umbrian truffle pasta</span></div>
+        <div style="display:flex;gap:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6c7342" stroke-width="3" style="flex:none;margin-top:2px"><path d="M5 13l4 4L19 7"></path></svg><span style="font-size:14.5px;line-height:1.45;color:#4a4234"><strong style="color:#39322a">Black truffle dishes</strong></span></div>
+        <div style="display:flex;gap:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6c7342" stroke-width="3" style="flex:none;margin-top:2px"><path d="M5 13l4 4L19 7"></path></svg><span style="font-size:14.5px;line-height:1.45;color:#4a4234"><strong style="color:#39322a">Porchetta</strong> — slow-roasted pork, sliced into sandwiches</span></div>
+        <div style="display:flex;gap:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6c7342" stroke-width="3" style="flex:none;margin-top:2px"><path d="M5 13l4 4L19 7"></path></svg><span style="font-size:14.5px;line-height:1.45;color:#4a4234"><strong style="color:#39322a">Lake Trasimeno fish</strong> — perch, pike, lake-fish risotto</span></div>
+        <div style="display:flex;gap:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6c7342" stroke-width="3" style="flex:none;margin-top:2px"><path d="M5 13l4 4L19 7"></path></svg><span style="font-size:14.5px;line-height:1.45;color:#4a4234"><strong style="color:#39322a">Orvieto Classico</strong> — the signature white wine</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SOUVENIRS ===================== -->
+  <section id="souvenirs" style="scroll-margin-top:128px;padding:34px 18px 30px">
+    <span style="font-family:'Caveat',cursive;font-size:20px;color:#bb5a3c">to bring home</span>
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:30px;line-height:1.05;color:#39322a;margin-top:1px">Souvenir Guide</h2>
+
+    <div style="display:flex;flex-direction:column;gap:11px;margin-top:18px">
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px;padding:13px 15px">
+        <span style="flex:none;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:15px;color:#bb5a3c;min-width:96px">Orvieto</span>
+        <span style="font-size:14px;line-height:1.5;color:#4a4234">White wine, ceramics, volcanic tuff-stone keepsakes</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px;padding:13px 15px">
+        <span style="flex:none;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:15px;color:#bb5a3c;min-width:96px">Cortona</span>
+        <span style="font-size:14px;line-height:1.5;color:#4a4234">Olive-wood boards &amp; local olive oil</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px;padding:13px 15px">
+        <span style="flex:none;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:15px;color:#bb5a3c;min-width:96px">Montepulciano</span>
+        <span style="font-size:14px;line-height:1.5;color:#4a4234">A bottle of Vino Nobile di Montepulciano</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px;padding:13px 15px">
+        <span style="flex:none;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:15px;color:#bb5a3c;min-width:96px">Siena</span>
+        <span style="font-size:14px;line-height:1.5;color:#4a4234">A Contrada souvenir</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px;padding:13px 15px">
+        <span style="flex:none;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:15px;color:#bb5a3c;min-width:96px">Pienza</span>
+        <span style="font-size:14px;line-height:1.5;color:#4a4234">Pecorino cheese — with truffle or aged in wine</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRACTICAL NOTES ===================== -->
+  <section id="notes" style="scroll-margin-top:128px;padding:34px 18px 30px;background:#efe3c4;border-top:1px solid #e2d2ab;border-bottom:1px solid #e2d2ab">
+    <span style="font-family:'Caveat',cursive;font-size:20px;color:#bb5a3c">good to know</span>
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:30px;line-height:1.05;color:#39322a;margin-top:1px">Practical Notes</h2>
+
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:18px">
+      <div style="display:flex;gap:12px;background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px;padding:14px 15px">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#bb5a3c" stroke-width="2" style="flex:none;margin-top:1px"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path></svg>
+        <div><div style="font-weight:700;font-size:15px;color:#39322a">Adapters &amp; power strips</div><p style="margin-top:3px;font-size:14px;line-height:1.5;color:#5b5141">Italian plugs are unusual — bring adapters and a couple of power strips to share.</p></div>
+      </div>
+      <div style="display:flex;gap:12px;background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px;padding:14px 15px">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6c7342" stroke-width="2" style="flex:none;margin-top:1px"><path d="M3 10h18M3 10l2-5h14l2 5M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"></path></svg>
+        <div><div style="font-weight:700;font-size:15px;color:#39322a">Stock up before Cortona</div><p style="margin-top:3px;font-size:14px;line-height:1.5;color:#5b5141">Pick up wine and easy meals — cold cuts &amp; staples — en route, so villa days stay relaxed.</p></div>
+      </div>
+      <div style="display:flex;gap:12px;background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px;padding:14px 15px">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c69a3f" stroke-width="2" style="flex:none;margin-top:1px"><path d="M5 12V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5M5 12l-2 6h18l-2-6M5 12h14M9 9h.01M15 9h.01"></path></svg>
+        <div><div style="font-weight:700;font-size:15px;color:#39322a">Day-1 cars</div><p style="margin-top:3px;font-size:14px;line-height:1.5;color:#5b5141">Soltanovskaya car (Shashi / Ivan) for Teams Rome &amp; Rabat; rentals driven by Avi (Manila) and Fernando (Las Palmas).</p></div>
+      </div>
+      <div style="display:flex;gap:12px;background:#fbf4e3;border:1px solid #e3d3a9;border-radius:5px;padding:14px 15px">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#bb5a3c" stroke-width="2" style="flex:none;margin-top:1px"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"></path><circle cx="12" cy="11" r="2.5"></circle></svg>
+        <div><div style="font-weight:700;font-size:15px;color:#39322a">Book ahead: La Scarzuola</div><p style="margin-top:3px;font-size:14px;line-height:1.5;color:#5b5141">The return-day visit (Sat 1 Aug) is by guided tour only — reserve in advance.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAMILY INPUT PLACEHOLDERS ===================== -->
+  <sc-if value="{{ showFamilyInput }}" hint-placeholder-val="{{ true }}">
+  <section id="input" style="scroll-margin-top:128px;padding:34px 18px 32px">
+    <span style="font-family:'Caveat',cursive;font-size:20px;color:#bb5a3c">over to you</span>
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:30px;line-height:1.05;color:#39322a;margin-top:1px">Your Turn</h2>
+    <p style="margin-top:8px;font-size:15px;line-height:1.6;color:#5b5141">A few things only you can fill in. These are placeholders for now — tap to mark what you'd like to add; we'll wire up real input before the trip.</p>
+
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:18px">
+      <sc-for list="{{ placeholders }}" as="p" hint-placeholder-count="5">
+        <div style="background:#fbf4e3;border:1px dashed #c8a86f;border-radius:6px;padding:15px 16px;box-shadow:0 4px 12px rgba(96,66,28,0.06)">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1.4px;color:#9d4628;text-transform:uppercase">{{ p.kicker }}</div>
+          <h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:18px;color:#39322a;margin-top:3px">{{ p.title }}</h3>
+          <p style="margin-top:5px;font-size:14px;line-height:1.5;color:#5b5141">{{ p.blurb }}</p>
+          <button onClick="{{ p.onToggle }}" style="margin-top:12px;display:inline-flex;align-items:center;gap:8px;font-family:'Mulish',sans-serif;font-size:13px;font-weight:700;color:{{ p.btnColor }};background:{{ p.btnBg }};border:1px solid {{ p.btnBorder }};border-radius:999px;padding:8px 15px;cursor:pointer" style-hover="filter:brightness(0.97)">{{ p.btnLabel }}</button>
+          <sc-if value="{{ p.acked }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:11px;display:flex;gap:9px;align-items:flex-start;background:#eef0dd;border:1px solid #cdd3a8;border-radius:5px;padding:10px 12px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6c7342" stroke-width="3" style="flex:none;margin-top:1px"><path d="M5 13l4 4L19 7"></path></svg>
+              <span style="font-size:13px;line-height:1.5;color:#52602f">Noted! This is a placeholder for now — we'll add real family input here before the trip.</span>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- ===================== MEMORIES ===================== -->
+  <section style="padding:34px 18px 30px;background:#efe3c4;border-top:1px solid #e2d2ab">
+    <span style="font-family:'Caveat',cursive;font-size:20px;color:#bb5a3c">later</span>
+    <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:30px;line-height:1.05;color:#39322a;margin-top:1px">Memories</h2>
+    <p style="margin-top:8px;font-size:15px;line-height:1.6;color:#5b5141">A place for our photos after the trip — a shared family scrapbook. Coming soon.</p>
+    <div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+      <div style="aspect-ratio:1;border-radius:4px;background-image:repeating-linear-gradient(45deg,#e7d9b3 0 9px,#efe3c4 9px 18px);border:1px solid #ddca9f;transform:rotate(-1.5deg)"></div>
+      <div style="aspect-ratio:1;border-radius:4px;background-image:repeating-linear-gradient(45deg,#e7d9b3 0 9px,#efe3c4 9px 18px);border:1px solid #ddca9f;transform:rotate(1deg)"></div>
+      <div style="aspect-ratio:1;border-radius:4px;background-image:repeating-linear-gradient(45deg,#e7d9b3 0 9px,#efe3c4 9px 18px);border:1px solid #ddca9f;transform:rotate(-1deg)"></div>
+      <div style="aspect-ratio:1;border-radius:4px;background-image:repeating-linear-gradient(45deg,#e7d9b3 0 9px,#efe3c4 9px 18px);border:1px solid #ddca9f;transform:rotate(1.5deg)"></div>
+      <div style="aspect-ratio:1;border-radius:4px;background-image:repeating-linear-gradient(45deg,#e7d9b3 0 9px,#efe3c4 9px 18px);border:1px solid #ddca9f;transform:rotate(-1deg)"></div>
+      <div style="aspect-ratio:1;border-radius:4px;background-image:repeating-linear-gradient(45deg,#e7d9b3 0 9px,#efe3c4 9px 18px);border:1px solid #ddca9f;transform:rotate(1.2deg)"></div>
+    </div>
+    <div style="margin-top:12px;text-align:center"><span style="font-family:'Courier New',monospace;font-size:11px;letter-spacing:1px;color:#9a865c">our photos — added after the trip</span></div>
+  </section>
+
+  <!-- ===================== FOOTER / PRIVACY ===================== -->
+  <footer style="padding:30px 20px 40px;background:#39322a;text-align:center">
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:#f3e7c9">A presto in Italia</div>
+    <div style="margin-top:8px;font-size:13px;color:#c4b79c">22 July – 2 August 2026 · Rome → Cortona</div>
+    <div style="margin-top:16px;display:inline-flex;align-items:center;gap:7px;border:1px solid #5a5044;border-radius:999px;padding:6px 13px">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#c69a3f" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+      <span style="font-size:10px;font-weight:700;letter-spacing:1.2px;color:#c69a3f;text-transform:uppercase">Family only · please don't share</span>
+    </div>
+    <p style="margin-top:14px;font-size:11.5px;line-height:1.6;color:#8a8070;max-width:340px;margin-left:auto;margin-right:auto">A private page for our family. Addresses and personal details are kept light on purpose. This page is not indexed and isn't meant to be shared outside the family.</p>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:620,&quot;height&quot;:900},&quot;paperGrain&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;mapLegend&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showFamilyInput&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { acked: {} };
+
+  renderVals() {
+    const acked = this.state.acked;
+    const toggle = (id) => this.setState(s => ({ acked: { ...s.acked, [id]: !s.acked[id] } }));
+
+    const base = [
+      { id: 'arrival',   kicker: 'Arrivals',    title: 'Add your arrival details',   blurb: 'Airport or station, day & time, and who needs a pick-up.', cta: 'Add arrival details' },
+      { id: 'departure', kicker: 'Departures',  title: 'Add your departure details', blurb: 'Airport, date & time so we can plan the last day together.', cta: 'Add departure details' },
+      { id: 'diet',      kicker: 'At the table', title: 'Share dietary needs',        blurb: 'Allergies, veg/vegan, kid-friendly — anything for our group meals.', cta: 'Share dietary needs' },
+      { id: 'vote',      kicker: "Let's decide", title: 'Vote on dinners & activities', blurb: 'Help pick restaurants and day-trip plans where options are open.', cta: 'Cast a vote' },
+      { id: 'fun',       kicker: 'For fun',      title: 'Family preferences',         blurb: 'Pool vs. piazza, early risers vs. late nights, car playlist picks.', cta: 'Add a preference' },
+    ];
+
+    const placeholders = base.map(p => {
+      const on = !!acked[p.id];
+      return {
+        ...p,
+        acked: on,
+        onToggle: () => toggle(p.id),
+        btnLabel: on ? 'Added — thanks!' : p.cta,
+        btnColor: on ? '#52602f' : '#fbf4e3',
+        btnBg: on ? '#eef0dd' : '#bb5a3c',
+        btnBorder: on ? '#cdd3a8' : '#a04a2e',
+      };
+    });
+
+    return {
+      placeholders,
+      paperGrain: this.props.paperGrain ?? true,
+      mapLegend: this.props.mapLegend ?? true,
+      showFamilyInput: this.props.showFamilyInput ?? true,
+    };
+  }
+}
+</script>
+</body>
+</html>
